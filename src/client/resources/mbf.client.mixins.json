@@ -11,6 +11,7 @@
     "fox.FoxHeldItemLayerMixin",
     "horse.AbstractHorseRendererMixin",
     "horse.AbstractMountInventoryScreenMixin",
+    "map.MinecraftMixin",
     "minecart.AbstractMinecartRendererMixin",
     "player.CapeLayerMixin",
     "player.PlayerRendererMixin",

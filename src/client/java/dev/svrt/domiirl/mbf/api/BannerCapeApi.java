@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
@@ -62,9 +61,9 @@ public final class BannerCapeApi {
 		// From 1.21.9 geometry is grouped by render type, and a cloth of its own type could be drawn over the patterns.
 		passes.add(pass(BannerSprites.cloth(), RenderTypes::entityTranslucent, -1));
 
-		passes.add(pass(BannerSprites.patternBase(), RenderTypes::entityTranslucent, tint(dyeColor)));
+		passes.add(pass(BannerSprites.patternBase(), RenderTypes::entityTranslucent, BannerSprites.tint(dyeColor)));
 		for (BannerPatternLayers.Layer layer : patternLayers.layers()) {
-			passes.add(pass(BannerSprites.pattern(layer.pattern()), RenderTypes::entityTranslucent, tint(layer.color())));
+			passes.add(pass(BannerSprites.pattern(layer.pattern()), RenderTypes::entityTranslucent, BannerSprites.tint(layer.color())));
 		}
 
 		return passes;
@@ -74,14 +73,5 @@ public final class BannerCapeApi {
 	// the banner sprites is vanilla's solid cloth and outline-free patterns, not the one passed here
 	private static Pass pass(SpriteId spriteId, Function<Identifier, RenderType> renderType, int tint) {
 		return new Pass(renderType.apply(spriteId.atlasLocation()), BannerSprites.sprite(spriteId), tint);
-	}
-
-	private static int tint(DyeColor dyeColor) {
-		//? if >=1.21 {
-		return ARGB.opaque(dyeColor.getTextureDiffuseColor());
-		//?} else {
-		/*float[] color = dyeColor.getTextureDiffuseColors();
-		return ARGB.color(255, (int) (color[0] * 255.0F), (int) (color[1] * 255.0F), (int) (color[2] * 255.0F));
-		*///?}
 	}
 }

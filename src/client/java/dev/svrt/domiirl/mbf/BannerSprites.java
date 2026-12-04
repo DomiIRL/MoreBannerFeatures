@@ -6,6 +6,8 @@ import net.minecraft.client.resources.model.sprite.SpriteId;
 //? if >=1.19 {
 import net.minecraft.core.Holder;
 //?}
+import net.minecraft.util.ARGB;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BannerPattern;
 
 //? if >=1.21.9 {
@@ -77,4 +79,12 @@ public final class BannerSprites {
 		*///?}
 	}
 
+	public static int tint(DyeColor dyeColor) {
+		//? if >=1.21 {
+		return ARGB.opaque(dyeColor.getTextureDiffuseColor());
+		//?} else {
+		/*float[] color = dyeColor.getTextureDiffuseColors();
+		return ARGB.color(255, (int) (color[0] * 255.0F), (int) (color[1] * 255.0F), (int) (color[2] * 255.0F));
+		*///?}
+	}
 }

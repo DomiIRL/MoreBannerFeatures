@@ -11,6 +11,8 @@
 	"mbf.options.alternate_happy_ghast_banners": "Ghast Position",
 	"mbf.options.hanging_banners": "Hängende Banner",
 	"mbf.options.villager_banners": "Dorfbewohner Banner",
+	"mbf.options.elytra_banners": "Bannermuster auf Elytren",
+	"mbf.options.map_banners": "Bannermuster auf Karten",
 	"mbf.options.elytra_capes": "Umhänge ersetzen Elytren",
 	"mbf.options.errors": "Fehlermeldungen",
 
@@ -25,6 +27,8 @@
 	"mbf.tooltip.alternate_happy_ghast_banners": "Verwendet alternative Position für Ghast Banner",
 	"mbf.tooltip.hanging_banners": "Erlaubt Banner unter Blöcke zu hängen",
 	"mbf.tooltip.villager_banners": "Erlaubt Banner auf Dorfbewohner Köpfen",
+	"mbf.tooltip.elytra_banners": "Deine Elytren zeigen das Muster des Banners, das du als Umhang trägst",
+	"mbf.tooltip.map_banners": "Zeigt auf Karten markierte Banner mit ihrem ganzen Muster",
 	"mbf.tooltip.elytra_capes": "Wenn du einen Umhang und eine Elytra trägst, wird die Elytra durch den Umhang ersetzt. Sieht aus, als wärst du Superman :)",
 	"mbf.tooltip.errors": "Zeigt Chat Benachrichtigungen bei Renderfehlern",
 

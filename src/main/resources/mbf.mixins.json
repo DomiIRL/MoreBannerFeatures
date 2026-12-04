@@ -17,6 +17,8 @@
     "horse.AbstractMountInventoryMenuMixin",
     "horse.HorseInventoryMenuMixin",
     "item.ItemStackMixin",
+    "map.ItemFrameAccessor",
+    "map.MapItemSavedDataMixin",
     "minecart.AbstractMinecartContainerMixin",
     "minecart.AbstractMinecartMixin",
     "minecart.MinecartFurnaceMixin",
