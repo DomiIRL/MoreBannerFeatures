@@ -20,11 +20,14 @@ permissions:
 
 env:
   TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  # Only the job's node is configured; configuring all of them sets up every Forge version and one flaky one fails the job
+  GRADLE_ARGS: --configure-on-demand --no-configuration-cache
 
 jobs:
   nodes:
     runs-on: ubuntu-24.04
     outputs:
+      nodes: ${{ steps.list.outputs.nodes }}
       jobs: ${{ steps.list.outputs.jobs }}
     steps:
       - uses: actions/checkout@v4
@@ -51,21 +54,22 @@ jobs:
           else:
               nodes = json.loads(subprocess.check_output(["python3", ".github/nodes.py"]))
               pairs = [(n, p) for n in nodes for p in ("Modrinth", "Curseforge")]
+          print("nodes=" + json.dumps(sorted({n for n, _ in pairs})))
           print("jobs=" + json.dumps([{"node": n, "platform": p} for n, p in pairs]))
           EOF
 
-  publish:
+  # Each jar is built once and both sites get that same file
+  build:
     needs: nodes
     runs-on: ubuntu-24.04
     strategy:
-      # One upload per job, as its last step: "Re-run failed jobs" then never uploads a file twice
       fail-fast: false
+      # Maven Central answers 429 when every node resolves its dependencies at once
+      max-parallel: 12
       matrix:
-        include: ${{ fromJson(needs.nodes.outputs.jobs) }}
-    name: ${{ matrix.node }} to ${{ matrix.platform }}
+        node: ${{ fromJson(needs.nodes.outputs.nodes) }}
+    name: build ${{ matrix.node }}
     env:
-      # Only this node is configured; configuring all of them sets up every Forge version and one flaky one fails the job
-      GRADLE_ARGS: --configure-on-demand --no-configuration-cache
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -79,12 +83,45 @@ jobs:
       - name: build
         run: ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:buildAndCollect"
       - name: attach to the GitHub release
-        if: matrix.platform == 'Modrinth'
         run: gh release upload "$TAG" build/libs/*/MoreBannerFeatures-*.jar --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jar-${{ matrix.node }}
+          path: build/libs/*/MoreBannerFeatures-*.jar
+          if-no-files-found: error
+
+  # Runs only once every build is green, so a release never goes out with some versions missing. One upload per job,
+  # as its last step: "Re-run failed jobs" then never uploads a file twice.
+  publish:
+    needs: [nodes, build]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      # Configuring a node still resolves its dependencies, see the build job
+      max-parallel: 12
+      matrix:
+        include: ${{ fromJson(needs.nodes.outputs.jobs) }}
+    name: ${{ matrix.node }} to ${{ matrix.platform }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: jar-${{ matrix.node }}
+          path: prebuilt
       - name: upload
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
           export RELEASE_CHANGELOG="$(gh release view "$TAG" --json body -q .body)"
+          export PREBUILT_JAR="$(find prebuilt -name 'MoreBannerFeatures-*.jar')"
           ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:publish${{ matrix.platform }}"

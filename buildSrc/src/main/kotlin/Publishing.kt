@@ -6,17 +6,23 @@ import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.configure
 
 // Uploads one node's jar to Modrinth and CurseForge through `publishMods`. Without the tokens in the
-// environment it only does a dry run, so the task can be checked locally.
+// environment it only does a dry run, so the task can be checked locally. PREBUILT_JAR, a path relative to the
+// root project, uploads that file instead and builds nothing, so both sites get the same jar.
 fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecraftVersions: List<String>, java: JavaVersion, waveyCapes: Boolean) {
     pluginManager.apply("me.modmuss50.mod-publish-plugin")
 
     val modVersion = version.toString().substringBefore('+')
     val modrinthToken = providers.environmentVariable("MODRINTH_TOKEN")
     val curseforgeToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+    val prebuiltJar = providers.environmentVariable("PREBUILT_JAR").orNull
     val loaderName = loader.replaceFirstChar { it.uppercase() }.replace("forge", "Forge")
 
     extensions.configure<ModPublishExtension> {
-        file.set(jar)
+        if (prebuiltJar != null) {
+            file.set(rootProject.layout.projectDirectory.file(prebuiltJar))
+        } else {
+            file.set(jar)
+        }
         version.set(project.version.toString())
         displayName.set("$modVersion for ${minecraftVersions.last()} $loaderName")
         changelog.set(providers.environmentVariable("RELEASE_CHANGELOG").orElse(""))
