@@ -39,8 +39,10 @@ public class UseBannerThreadsRecipe extends CustomRecipe {
     public static final int MAX_BANNER_LAYERS = 16, VANILLA_MAX_BANNER_LAYERS = 6;
 
     //? if >=26.1 {
-    public static final MapCodec<UseBannerThreadsRecipe> MAP_CODEC = MapCodec.unit(UseBannerThreadsRecipe::new);
-    public static final StreamCodec<RegistryFriendlyByteBuf, UseBannerThreadsRecipe> STREAM_CODEC = StreamCodec.unit(new UseBannerThreadsRecipe());
+    // StreamCodec.unit only encodes the exact instance it holds, so both codecs share one
+    public static final UseBannerThreadsRecipe INSTANCE = new UseBannerThreadsRecipe();
+    public static final MapCodec<UseBannerThreadsRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, UseBannerThreadsRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
     public static final RecipeSerializer<UseBannerThreadsRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
     public UseBannerThreadsRecipe() {

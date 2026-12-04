@@ -50,8 +50,10 @@ import net.minecraft.network.codec.StreamCodec;
 public class ArmorDecorationRecipe extends CustomRecipe {
 
     //? if >=26.1 {
-    public static final MapCodec<ArmorDecorationRecipe> MAP_CODEC = MapCodec.unit(ArmorDecorationRecipe::new);
-    public static final StreamCodec<RegistryFriendlyByteBuf, ArmorDecorationRecipe> STREAM_CODEC = StreamCodec.unit(new ArmorDecorationRecipe());
+    // StreamCodec.unit only encodes the exact instance it holds, so both codecs share one
+    public static final ArmorDecorationRecipe INSTANCE = new ArmorDecorationRecipe();
+    public static final MapCodec<ArmorDecorationRecipe> MAP_CODEC = MapCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, ArmorDecorationRecipe> STREAM_CODEC = StreamCodec.unit(INSTANCE);
     public static final RecipeSerializer<ArmorDecorationRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
     public ArmorDecorationRecipe() {
