@@ -1,5 +1,7 @@
-# Publishing a GitHub release uploads every node's jar to Modrinth and CurseForge and attaches it to the release.
-# The tag must be "v" + mod.version from stonecutter.properties.toml; "alpha" or "beta" in the version marks the upload.
+# Publishing a GitHub release uploads every node's jar that Modrinth or CurseForge does not have yet for this mod.version
+# and attaches it to the release. The tag is "v" + mod.version from stonecutter.properties.toml, or that plus "-<anything>"
+# (v2.4.2-26.4) to publish the same version again: only nodes added since get uploaded. "alpha" or "beta" in the version
+# marks the upload.
 # Run manually with a tag and a list of node:platform pairs to upload only those, e.g. after a failed job.
 
 name: publish
@@ -39,28 +41,21 @@ jobs:
           import os, tomllib
           version = tomllib.load(open("stonecutter.properties.toml", "rb"))["mod"]["version"]
           tag = os.environ["TAG"]
-          if tag != "v" + version:
-              raise SystemExit(f"tag {tag} does not match mod.version {version}, expected v{version}")
+          if tag != "v" + version and not tag.startswith(f"v{version}-"):
+              raise SystemExit(f"tag {tag} does not match mod.version {version}, expected v{version} or v{version}-<suffix>")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"MOD_VERSION={version}\n")
           EOF
       - name: list jobs
         id: list
         env:
           ONLY: ${{ inputs.only }}
-        run: |
-          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
-          import json, os, subprocess
-          if os.environ["ONLY"]:
-              pairs = [p.split(":") for p in os.environ["ONLY"].split()]
-          else:
-              nodes = json.loads(subprocess.check_output(["python3", ".github/nodes.py"]))
-              pairs = [(n, p) for n in nodes for p in ("Modrinth", "Curseforge")]
-          print("nodes=" + json.dumps(sorted({n for n, _ in pairs})))
-          print("jobs=" + json.dumps([{"node": n, "platform": p} for n, p in pairs]))
-          EOF
+        run: python3 .github/publish_jobs.py "$MOD_VERSION" $ONLY >> "$GITHUB_OUTPUT"
 
   # Each jar is built once and both sites get that same file
   build:
     needs: nodes
+    if: needs.nodes.outputs.nodes != '[]'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
