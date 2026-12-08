@@ -77,7 +77,9 @@ public final class BannerCapeApi {
 	}
 
 	private static int tint(DyeColor dyeColor) {
-		//? if >=1.21 {
+		//? if >26.3 {
+		/*return ARGB.opaque(net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(dyeColor));
+		*///?} else if >=1.21 {
 		return ARGB.opaque(dyeColor.getTextureDiffuseColor());
 		//?} else {
 		/*float[] color = dyeColor.getTextureDiffuseColors();

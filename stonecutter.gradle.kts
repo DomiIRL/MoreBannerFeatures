@@ -5,7 +5,7 @@ plugins {
 stonecutter active "26.3-fabric"
 
 stonecutter parameters {
-    val (_, loader) = current.project.split('-', limit = 2)
+    val loader = current.project.substringAfterLast('-')
 
     properties {
         tags(current.version, loader)

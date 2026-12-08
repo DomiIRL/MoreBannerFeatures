@@ -20,6 +20,9 @@ public class BannerSlot extends Slot {
 	private final Identifier slotIcon;
 
 	public BannerSlot(Entity entity, Container inventory, int index, int x, int y, Identifier slotIcon) {
+		//? if >26.3 {
+		/*super(inventory, index, x, y, Slot.Section.EQUIPMENT);
+		*///?} else
 		super(inventory, index, x, y);
 		this.entity = entity;
 		this.slotIcon = slotIcon;

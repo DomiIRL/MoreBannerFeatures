@@ -52,7 +52,10 @@ public abstract class AbstractMountInventoryScreenMixin extends AbstractContaine
 		super(handler, inventory, title);
 	}
 
-	//? if >=26.1 {
+	//? if >26.3 {
+	/*@Inject(method = "extractBackground", at = @At("TAIL"))
+	public void drawBackground(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
+	*///?} else if >=26.1 {
 	@Inject(method = "extractBackground", at = @At("TAIL"))
 	public void drawBackground(GuiGraphicsExtractor guiGraphics, int i, int j, float f, CallbackInfo ci) {
 	//?} else if >=1.20 {
