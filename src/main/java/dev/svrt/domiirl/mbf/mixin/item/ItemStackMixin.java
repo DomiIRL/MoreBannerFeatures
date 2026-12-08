@@ -32,8 +32,17 @@ public abstract class ItemStackMixin {
 
   @Shadow public abstract Item getItem();
 
-  // NeoForge 26.x moves the vanilla component lines out of addDetailsToTooltip into its own method
+  // NeoForge 26.1-26.3 moves the vanilla component lines out of addDetailsToTooltip into its own method; from 26.4 it
+  // adds them through its own appender list, which calls addToTooltip once per component
   //? if >=1.21.5 {
+  //? if neoforge && >26.3 {
+  /*@Inject(method = "addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", at = @At("HEAD"))
+  private void addDetailsToTooltip(net.minecraft.core.component.DataComponentType<?> type, Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag, CallbackInfo ci) {
+    if (type == net.minecraft.core.component.DataComponents.BANNER_PATTERNS) {
+      mbf$addTooltipLines(consumer);
+    }
+  }
+  *///?} else {
   //? if neoforge && >=26.1 {
   /*@Inject(method = "addDetailsToTooltipComponents", at = @At(value = "FIELD", target = "Lnet/minecraft/core/component/DataComponents;BANNER_PATTERNS:Lnet/minecraft/core/component/DataComponentType;", shift = At.Shift.BEFORE))
   *///?} else {
@@ -42,6 +51,7 @@ public abstract class ItemStackMixin {
   private void addDetailsToTooltip(Item.TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Player player, TooltipFlag tooltipFlag, Consumer<Component> consumer, CallbackInfo ci) {
     mbf$addTooltipLines(consumer);
   }
+  //?}
   //?} else {
   /*// The banner patterns are listed by BannerItem.appendHoverText before 1.21.5
   //? if >=1.20.5 {

@@ -6,18 +6,24 @@ mod.archives_name = "MoreBannerFeatures"
 deps.fabric_loader = "0.19.5"
 loomx.loom_version = "1.18.4"
 
-["26.4-rc-2"]
+["26.4"]
 mod.mc_releases = ["26.4"]
 
-[fabric."26.4-rc-2"]
-mod.mc_compat = "~26.4-"
+[fabric."26.4"]
+mod.mc_compat = "26.4.x"
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19.7"
 deps.fabric_api = "0.169.2+26.4"
 deps.modmenu = "22.0.0-beta.2"
-# WaveyCapes has no 26.4 build yet; its 26.3 one is only compiled against (tr7zw)
+# WaveyCapes has no 26.4 build yet; its 26.3 ones are only compiled against (tr7zw)
 deps.waveycapes = "HzJI5xeL"
 deps.transition = "1.0.27-26.3-fabric-SNAPSHOT"
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neoforge = "26.4.0.0-beta"
+deps.waveycapes = "ypIJFpel"
+deps.transition = "1.0.27-26.3-neoforge-SNAPSHOT"
 
 ["26.3"]
 mod.mc_releases = ["26.3"]
