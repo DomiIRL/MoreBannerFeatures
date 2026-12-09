@@ -1,11 +1,17 @@
 pluginManagement {
     repositories {
-        mavenCentral()
+        // Each loader's plugins come only from its own maven: asked first, Maven Central answers 429 when the
+        // publish jobs start together and Gradle fails the plugin instead of trying the next repository
+        fun exclusive(url: String, repoName: String, group: String) = exclusiveContent {
+            forRepository { maven(url) { name = repoName } }
+            filter { includeGroupAndSubgroups(group) }
+        }
+        exclusive("https://maven.fabricmc.net/", "FabricMC", "net.fabricmc")
+        exclusive("https://maven.neoforged.net/releases/", "NeoForged", "net.neoforged")
+        exclusive("https://maven.minecraftforge.net/", "MinecraftForge", "net.minecraftforge")
+        exclusive("https://maven.kikugie.dev/releases", "KikuGie Releases", "dev.kikugie")
         gradlePluginPortal()
-        maven("https://maven.fabricmc.net/") { name = "FabricMC" }
-        maven("https://maven.neoforged.net/releases/") { name = "NeoForged" }
-        maven("https://maven.minecraftforge.net/") { name = "MinecraftForge" }
-        maven("https://maven.kikugie.dev/releases") { name = "KikuGie Releases" }
+        mavenCentral()
     }
 }
 

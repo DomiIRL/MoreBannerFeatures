@@ -75,8 +75,15 @@ jobs:
           java-version: '25'
           distribution: 'microsoft'
       - uses: gradle/actions/setup-gradle@v4
+      # maven.kikugie.dev drops some plugin requests when many jobs start at once ("Plugin dev.kikugie.stonecutter
+      # was not found"), so a failed build gets two more tries
       - name: build
-        run: ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:buildAndCollect"
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:buildAndCollect" && exit 0
+            sleep 30
+          done
+          exit 1
       - name: attach to the GitHub release
         run: gh release upload "$TAG" build/libs/*/MoreBannerFeatures-*.jar --clobber
       - uses: actions/upload-artifact@v4
@@ -112,6 +119,14 @@ jobs:
         with:
           name: jar-${{ matrix.node }}
           path: prebuilt
+      # Resolves the plugins with retries (see the build job), so the upload below runs exactly once
+      - name: resolve plugins
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:help" && exit 0
+            sleep 30
+          done
+          exit 1
       - name: upload
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
