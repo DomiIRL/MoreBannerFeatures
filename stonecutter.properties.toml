@@ -25,6 +25,11 @@ deps.neoforge = "26.4.0.0-beta"
 deps.waveycapes = "ypIJFpel"
 deps.transition = "1.0.27-26.3-neoforge-SNAPSHOT"
 
+[forge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.forge = "67.0.0"
+mod.pack_format = "129"
+
 ["26.3"]
 mod.mc_releases = ["26.3"]
 
