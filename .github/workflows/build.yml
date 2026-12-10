@@ -33,7 +33,12 @@ jobs:
       - name: build
         run: |
           tasks=$(for n in $(python3 .github/nodes.py ${{ matrix.loader }}); do echo ":$n:build :$n:buildAndCollect"; done)
-          ./gradlew --configure-on-demand --no-configuration-cache $tasks
+          # Maven Central answers 429 to bursts of plugin lookups; the retry finds most of it in the Gradle cache
+          for attempt in 1 2 3; do
+            ./gradlew --configure-on-demand --no-configuration-cache $tasks && exit 0
+            sleep 30
+          done
+          exit 1
       - name: capture build artifacts
         uses: actions/upload-artifact@v4
         with:
