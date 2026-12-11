@@ -4,7 +4,7 @@
 
 [![](https://i.imgur.com/Dv780sE.png)](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 [![](https://i.imgur.com/c1fCoHy.png)](https://discord.gg/7BSqZa9r3P)
-[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/KxmischesDomi/MoreBannerFeatures/issues)
+[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/DomiIRL/MoreBannerFeatures/issues)
 
 [![Modrinth](https://img.shields.io/modrinth/dt/FOaR4sIZ?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/more-banner-features) [![Modrinth](https://img.shields.io/modrinth/game-versions/FOaR4sIZ?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/more-banner-features)
 
@@ -48,7 +48,7 @@
 
 ## Compatibilities (before v2.0)
 
-*   [Boat Container](https://www.curseforge.com/minecraft/mc-mods/boat-container) — By KxmischesDomi
+*   [Boat Container](https://www.curseforge.com/minecraft/mc-mods/boat-container) — By DomiIRL
 *   [Wavey Capes](https://www.curseforge.com/minecraft/mc-mods/waveycapes) — By tr9zw
 
 ## Incompatibilities (before v2.0)
