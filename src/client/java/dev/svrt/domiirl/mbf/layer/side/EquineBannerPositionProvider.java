@@ -4,17 +4,25 @@ package dev.svrt.domiirl.mbf.layer.side;
 //? if >=1.21.2 {
 import net.minecraft.client.renderer.entity.state.DonkeyRenderState;
 import net.minecraft.client.renderer.entity.state.EquineRenderState;
+import net.minecraft.client.renderer.entity.state.HorseRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 //?} else {
 /*import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.animal.horse.Horse;
 *///?}
 
 /**
  * Banner position provider for horse-like entities.
  */
 public class EquineBannerPositionProvider implements BannerPositionProvider {
+
+  // 0.6 fits the donkey, whose model vanilla scales by 0.87 (horse 1.1, undead horses 1.0).
+  // The banner hangs from its bottom edge, so a larger one drops that edge by its extra height to keep the top.
+  private static final float DONKEY_BANNER_SCALE = 0.6F;
+  private static final float BANNER_PER_MODEL_SCALE = DONKEY_BANNER_SCALE / 0.87F;
+  private static final float FLAG_HEIGHT = 40F;
 
   private final boolean undead;
 
@@ -31,7 +39,7 @@ public class EquineBannerPositionProvider implements BannerPositionProvider {
     float xOffset = 0.0F;
     float yOffset = 0F;
     float zOffset = 0F;
-    float scale = 0.6F;
+    float scale = BANNER_PER_MODEL_SCALE;
     float width = 1F;
 
     //? if >=1.21.2 {
@@ -43,11 +51,13 @@ public class EquineBannerPositionProvider implements BannerPositionProvider {
       *///?}
       boolean chested = state instanceof DonkeyRenderState;
       boolean hasChest = state instanceof DonkeyRenderState donkeyState && donkeyState.hasChest;
+      scale *= state instanceof HorseRenderState ? 1.1F : chested ? 0.87F : 1F;
     //?} else {
     /*if (state instanceof AbstractHorse horse) {
       boolean saddled = horse.isSaddled();
       boolean chested = horse instanceof AbstractChestedHorse;
       boolean hasChest = horse instanceof AbstractChestedHorse chestedHorse && chestedHorse.hasChest();
+      scale *= horse instanceof Horse ? 1.1F : chested ? 0.87F : 1F;
     *///?}
 
       if (chested) {
@@ -80,6 +90,6 @@ public class EquineBannerPositionProvider implements BannerPositionProvider {
       }
     }
 
-    return new BannerPosition(xOffset, yOffset, zOffset, width, scale);
+    return new BannerPosition(xOffset, yOffset - FLAG_HEIGHT * (scale - DONKEY_BANNER_SCALE), zOffset, width, scale);
   }
 }
