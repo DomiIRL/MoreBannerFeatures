@@ -20,6 +20,8 @@
 *   Banners on Entities: Happy Ghast, Boat, Horse, Mule, Donkey, Strider, Villager
 *   Players can equip Banners as: Cape, Hat (Support for Slot Mods)
 *   Combine chestplates and helmets with Banners to equip both
+*   Your elytra shows the pattern of the banner in your cape slot
+*   Banners marked on maps show their whole pattern, in your hand and in item frames
 *   Banner Threads item _(combine with a banner to increase the max layer limit)_
 
 ### Beta Features (Must be enabled in config)
