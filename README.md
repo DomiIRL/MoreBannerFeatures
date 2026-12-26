@@ -1,114 +1,45 @@
-![](https://i.imgur.com/GtapsfE.png)
+<p align="center" style="text-align:center">
+  <a href="https://discord.gg/7BSqZa9r3P"><img src="https://domiirl.github.io/cdn/mbf/social/discord.png" alt="Discord" style="margin: 5px 10px;"></a>
+  <a href="https://github.com/DomiIRL/MoreBannerFeatures"><img src="https://domiirl.github.io/cdn/mbf/social/github.png" alt="GitHub" style="margin: 5px 10px;"></a>
+  <a href="https://modrinth.com/mod/more-banner-features"><img src="https://domiirl.github.io/cdn/mbf/counters/modrinth.png" alt="Modrinth downloads" style="margin: 5px 10px;"></a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/more-banner-features"><img src="https://domiirl.github.io/cdn/mbf/counters/curseforge.png" alt="CurseForge downloads" style="margin: 5px 10px;"></a>
+</p>
 
-<center>
+![More Banner Features: banner as a cape, on an elytra, on mobs, boats, hanging banners, banners on maps, banner as a hat, banner threads and a gallery](https://domiirl.github.io/cdn/mbf/features.webp?v=3)
 
-[![](https://i.imgur.com/Dv780sE.png)](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
-[![](https://i.imgur.com/c1fCoHy.png)](https://discord.gg/7BSqZa9r3P)
-[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/DomiIRL/MoreBannerFeatures/issues)
+![Compatibility](https://domiirl.github.io/cdn/mbf/labels/compatibility.png?v=2)
 
-[![Modrinth](https://img.shields.io/modrinth/dt/FOaR4sIZ?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/more-banner-features) [![Modrinth](https://img.shields.io/modrinth/game-versions/FOaR4sIZ?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/more-banner-features)
+| Loader   | Minecraft                                                                                   | Status          | Note                    |
+| -------- | ------------------------------------------------------------------------------------------- | --------------- | ----------------------- |
+| Fabric   | 1.18.2, 1.19.2, 1.20, 1.20.1, 1.20.3 - 1.20.6, 1.21, 1.21.1, 1.21.4 - 1.21.11, 26.1.2 - 26.4.1 | ✅ Supported     | Needs Fabric API        |
+| NeoForge | 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2 - 26.4.1            | ✅ Supported     |                         |
+| Forge    | 1.18.2, 1.19.2, 1.20.1, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2 - 26.4.1 | ✅ Supported     |                         |
+| Fabric   | 1.17, 1.17.1, 1.18, 1.18.1, 1.19, 1.19.1                                                     | ⚠️ Outdated      | Last version is 1.1.3   |
 
-[![Downloads](http://cf.way2muchnoise.eu/full_515000_downloads.svg?badge_style=for_the_badge)](https://www.curseforge.com/minecraft/mc-mods/more-banner-features) [![Versions](http://cf.way2muchnoise.eu/versions/515000.svg?badge_style=for_the_badge)](https://www.curseforge.com/minecraft/more-banner-features)  
+| Mod                                                                                     | Status              | Note                         |
+| --------------------------------------------------------------------------------------- | ------------------- | ---------------------------- |
+| [Trinkets](https://modrinth.com/mod/trinkets)                                           | ✅ Supported         | Cape and hat slot            |
+| [Trinkets Canary](https://modrinth.com/mod/trinkets-canary)                             | ✅ Supported         | Cape and hat slot            |
+| [Trinkets Continued](https://modrinth.com/mod/trinkets-continued)                       | ✅ Supported         | Cape and hat slot            |
+| [Trinkets Updated](https://modrinth.com/mod/trinkets-updated)                           | ✅ Supported         | Cape and hat slot            |
+| [Accessories](https://modrinth.com/mod/accessories)                                     | ✅ Supported         | Cape and hat slot            |
+| [Curios API](https://modrinth.com/mod/curios)                                           | ✅ Supported         | Back and head slot           |
+| [Wavey Capes](https://modrinth.com/mod/wavey-capes)                                     | ✅ Supported         | Banner capes move with it    |
+| [Mod Menu](https://modrinth.com/mod/modmenu)                                            | ✅ Supported         | Settings screen on Fabric    |
+| [STONEBORN - Denis' Mod Compats](https://modrinth.com/resourcepack/stoneborn-denis-compats) | ✅ Supported     | Resource pack                |
+| [Entity Banners](https://modrinth.com/mod/entity-banners)                               | ❌ Not compatible    | Rendering bugs               |
+| [Glow Banners](https://modrinth.com/mod/glow-banners)                                   | ❌ Not compatible    | Banners don't glow           |
 
+![FAQ](https://domiirl.github.io/cdn/mbf/labels/faq.png?v=2)
 
-</center>
+**Does the server need it too?**<br>
+Yes. Install it on the server and on every client.
 
-&nbsp;
+**How do I put a banner on a mob or a boat?**<br>
+Use the banner on it. Horses, donkeys and mules have to be tamed first, and baby animals don't take one. Shears take the banner off again.
 
-## Features
+**How do I get my banner on my elytra?**<br>
+Put the banner in the cape slot of Trinkets, Accessories or Curios and wear the elytra as usual. If you only see the cape, turn off "Capes Replace Elytra" in the settings.
 
-*   Banners on Entities: Happy Ghast, Boat, Horse, Mule, Donkey, Strider, Villager
-*   Players can equip Banners as: Cape, Hat (Support for Slot Mods)
-*   Combine chestplates and helmets with Banners to equip both
-*   Your elytra shows the pattern of the banner in your cape slot
-*   Banners marked on maps show their whole pattern, in your hand and in item frames
-*   Banner Threads item _(combine with a banner to increase the max layer limit)_
-
-### Beta Features (Must be enabled in config)
-
-*   Minecart Banners
-
-## Compatibilities
-
-*   Trinkets / Trinkets Canary / Trinkets Continued / Trinkets Updated
-*   Accessories
-*   Curios (banners go in the back and head slots)
-*   WaveyCapes
-
-***
-
-## Features (before v2.0)
-
-*   Equip Banners as Capes (Cape Slot if [Trinkets](https://www.curseforge.com/minecraft/mc-mods/trinkets-fabric) installed)
-*   Put Banners on Horses, Donkeys, Mules and Llamas with a new inventory slot
-*   Put Banners with right-click on Pigs, Striders, Boats & Villagers
-*   Remove Banners from Pigs, Striders, Boats & Villagers with Shears
-*   Hang Banners below blocks
-*   Fix banner position in fox mouth
-*   Fix enchanting glint on enchanted banners
-*   Config menu accessible through [ModMenu](https://www.curseforge.com/minecraft/mc-mods/modmenu)
-
-## Compatibilities (before v2.0)
-
-*   [Boat Container](https://www.curseforge.com/minecraft/mc-mods/boat-container) — By DomiIRL
-*   [Wavey Capes](https://www.curseforge.com/minecraft/mc-mods/waveycapes) — By tr9zw
-
-## Incompatibilities (before v2.0)
-
-*   [Entity Banners](https://www.curseforge.com/minecraft/mc-mods/entity-banners) — Weird rendering bugs
-*   [Glow Banners](https://www.curseforge.com/minecraft/mc-mods/glow-banners) — Banners don't glow
- 
-![](https://u.svrt.dev/u/edible-same-alaskanhusky.jpg)
-
-![](https://u.svrt.dev/u/calm-cavernous-barnowl.jpg)
-
-![](https://u.svrt.dev/u/eager-black-angwantibo.jpg)
-
-![](https://u.svrt.dev/u/raw-deadly-americanwigeon.gif)
-
-![](https://i.imgur.com/UEcEcL6.png)
-
-![](https://i.imgur.com/BInqA1P.png)
-
-![](https://i.imgur.com/WCxzehM.png)
-
-![](https://i.imgur.com/As8JsDk.png)
-
-![](https://i.imgur.com/0j1QtKa.png)
-
-***
-
-## Building
-
-One branch builds every Minecraft version and mod loader with [Stonecutter](https://stonecutter.kikugie.dev/). Each version and loader pair is a node under `versions/<version>-<loader>`, built by `build.<loader>.gradle.kts`.
-
-```
-./gradlew buildAndCollect
-```
-
-builds every node and copies the jars to `build/libs/<mod version>/`. One node alone: `./gradlew :26.3-neoforge:build`.
-
-The sources are written for the active node (`stonecutter active` in `stonecutter.gradle.kts`, kept on the newest Fabric node). Code for other versions or loaders sits in `//? if` comments that Stonecutter swaps in when it builds that node:
-
-*   A Minecraft call that only changed its name or arguments gets an `//? if >=26.3 { ... } else { ... }` right where it is called.
-*   Anything that differs between loaders goes through `platform/Platform` or a loader's entrypoint in the `fabric`, `neoforge` and `forge` packages, never inline in feature code.
-*   A class Mojang only renamed or moved is mapped once in the `replacements` block of `stonecutter.gradle.kts`, and the sources keep the newest name.
-
-The oldest version is 1.18.2. Banner rendering comes in three generations, each in `//? if` blocks next to the newest code:
-
-*   From 1.21.9, layers submit to a `SubmitNodeCollector`.
-*   Before 1.21.9, they render into a `MultiBufferSource`. A Stonecutter replacement swaps the type, so only the drawing calls differ.
-*   Before 1.21.2 there are no render states, so the layers read the entity directly. Banner models only became classes in 1.21.4, so the `legacy` package has stand-ins for older versions.
-
-Everything MBF stores on items goes through `utils/BannerItems`: data components from 1.20.5, NBT in vanilla's own layout before that, with `legacy/BannerPatternLayers` standing in for the pattern component.
-
-A mixin whose target class only exists on some versions is added by `MixinPlugin` instead of the mixin JSON, which Stonecutter can't version.
-
-Forge up to 1.20.1 runs on SRG names, so those nodes use `build.legacyforge.gradle.kts` (ModDevGradle's legacy plugin), which reobfuscates the jar and writes the mixin refmap. Forge 1.20.2 to 1.20.4 has no toolchain that runs on this Gradle version, so 1.20.4 ships for Fabric and NeoForge only. NeoForge 1.20.1 loads the Forge jar.
-
-### Adding the next Minecraft version
-
-1.  In `settings.gradle.kts`, add `mc("<version>", "fabric", "neoforge", "forge")` above the current newest line, with only the loaders that have a release for it.
-2.  In `stonecutter.properties.toml`, add a `["<version>"]` block and one `[<loader>."<version>"]` block per loader with its dependency versions. Copy the newest blocks and bump the numbers. Forge needs `mod.pack_format` from the Forge MDK's `pack.mcmeta`.
-3.  Set `vcsVersion` in `settings.gradle.kts` to `<version>-fabric` and run `./gradlew "Set active project to <version>-fabric"`, which rewrites the sources and `stonecutter.gradle.kts` for the new node. Fix the compile errors on the new version; every fix that breaks an older node gets an `//? if` with the old code in the `else` branch.
-4.  Run `./gradlew buildAndCollect` and make sure every node still builds.
+**Where are the settings?**<br>
+On Fabric through Mod Menu, on Forge and NeoForge through the Config button in the mods list.
