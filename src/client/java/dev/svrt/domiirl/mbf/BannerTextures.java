@@ -3,7 +3,6 @@ package dev.svrt.domiirl.mbf;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.svrt.domiirl.mbf.errors.ErrorSystemManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -16,6 +15,12 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
+//? if >26.3 {
+/*import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+*///?} else {
+import net.minecraft.client.renderer.texture.DynamicTexture;
+//?}
 //? if >=1.21.11 {
 import com.mojang.blaze3d.systems.RenderSystem;
 //?}
@@ -47,6 +52,10 @@ public final class BannerTextures {
 	private final boolean smooth;
 	private final Layout layout;
 	private final Map<Look, Identifier> textures = new HashMap<>();
+	//? if >26.3 {
+	/*// The texture manager only borrows these, releasing one there does not free it
+	private final Map<Identifier, TextureResources> resources = new HashMap<>();
+	*///?}
 	private int nextId;
 
 	// smooth samples the texture linearly, for textures drawn smaller than their pixels
@@ -76,6 +85,9 @@ public final class BannerTextures {
 		for (Identifier texture : this.textures.values()) {
 			if (texture != null) {
 				Minecraft.getInstance().getTextureManager().release(texture);
+				//? if >26.3 {
+				/*this.resources.remove(texture).close();
+				*///?}
 			}
 		}
 		this.textures.clear();
@@ -93,7 +105,7 @@ public final class BannerTextures {
 			image = new NativeImage(this.width, this.height, true);
 			this.layout.apply(flag, image);
 			Identifier id = MoreBannerFeatures.id(this.name + "/" + this.nextId++);
-			Minecraft.getInstance().getTextureManager().register(id, this.texture(id, image));
+			this.upload(id, image);
 			return id;
 		} catch (IOException | RuntimeException exception) {
 			if (image != null) {
@@ -103,6 +115,20 @@ public final class BannerTextures {
 			exception.printStackTrace();
 			return null;
 		}
+	}
+
+	//? if >26.3 {
+	/*private void upload(Identifier id, NativeImage image) {
+		TextureResources texture = TextureResources.from2dImage(id::toString, image, this.smooth
+			? RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)
+			: RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
+		image.close();
+		this.resources.put(id, texture);
+		Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(texture));
+	}
+	*///?} else {
+	private void upload(Identifier id, NativeImage image) {
+		Minecraft.getInstance().getTextureManager().register(id, this.texture(id, image));
 	}
 
 	private DynamicTexture texture(Identifier id, NativeImage image) {
@@ -127,6 +153,7 @@ public final class BannerTextures {
 		return texture;
 		*///?}
 	}
+	//?}
 
 	// Blends one layer of the banner texture over the flag, tinted like BannerRenderer tints it
 	private static void paint(NativeImage flag, SpriteId spriteId, int tint) throws IOException {

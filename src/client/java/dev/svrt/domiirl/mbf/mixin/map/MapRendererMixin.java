@@ -36,7 +36,11 @@ public abstract class MapRendererMixin {
 		}
 	}
 
+	//? if >26.3 {
+	/*@Inject(method = "submit", at = @At("TAIL"))
+	*///?} else {
 	@Inject(method = "render", at = @At("TAIL"))
+	//?}
 	private void mbf$drawBannerLooks(MapRenderState mapRenderState, PoseStack poseStack, SubmitNodeCollector buffers, boolean onlyFrame, int light, CallbackInfo ci) {
 		if (!MapBannerIcons.enabled()) {
 			return;
