@@ -15,6 +15,8 @@ public class MBFOptions {
 	public static final BooleanOption HANGING_BANNERS;
 	public static final BooleanOption VILLAGER_BANNERS;
 	public static final BooleanOption ELYTRA_CAPES;
+	public static final BooleanOption ELYTRA_BANNERS;
+	public static final BooleanOption MAP_BANNERS;
 	public static final BooleanOption ERRORS;
 
 	static {
@@ -34,6 +36,8 @@ public class MBFOptions {
 		HANGING_BANNERS = new BooleanOption("hanging_banners", true);
 		VILLAGER_BANNERS = new BooleanOption("villager_banners", true);
 		ELYTRA_CAPES = new BooleanOption("elytra_capes", true);
+		ELYTRA_BANNERS = new BooleanOption("elytra_banners", true);
+		MAP_BANNERS = new BooleanOption("map_banners", true);
 		ERRORS = new BooleanOption("errors", true);
 	}
 

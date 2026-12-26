@@ -11,6 +11,8 @@
 	"mbf.options.alternate_happy_ghast_banners": "Position Ghast",
 	"mbf.options.hanging_banners": "Bannière Suspendue",
 	"mbf.options.villager_banners": "Bannière Villageois",
+	"mbf.options.elytra_banners": "Motifs de bannières sur les élytres",
+	"mbf.options.map_banners": "Motifs de bannières sur les cartes",
 	"mbf.options.elytra_capes": "Les capes remplacent les élytres",
 	"mbf.options.errors": "Erreurs",
 
@@ -25,6 +27,8 @@
 	"mbf.tooltip.alternate_happy_ghast_banners": "Utilise une position alternative pour les bannières de ghast",
 	"mbf.tooltip.hanging_banners": "Permet de suspendre des bannières sous les blocs",
 	"mbf.tooltip.villager_banners": "Permet de mettre des bannières sur la tête des villageois",
+	"mbf.tooltip.elytra_banners": "Tes élytres affichent le motif de la bannière que tu portes en cape",
+	"mbf.tooltip.map_banners": "Affiche le motif complet des bannières marquées sur les cartes",
 	"mbf.tooltip.elytra_capes": "Quand tu portes une cape et une élytre, l'élytre sera remplacée par la cape. On dirait Superman :)",
 	"mbf.tooltip.errors": "Affiche une notification dans le chat en cas d'erreur de rendu",
 

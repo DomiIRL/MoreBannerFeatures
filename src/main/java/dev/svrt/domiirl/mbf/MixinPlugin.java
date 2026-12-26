@@ -46,11 +46,15 @@ public abstract class MixinPlugin implements IMixinConfigPlugin {
 			//?}
 			//? if >=1.21.2 {
 			mixins.add("boat.BoatRenderStateMixin");
+			mixins.add("map.MapDecorationRenderStateMixin");
+			mixins.add("map.MapRendererMixin");
 			mixins.add("horse.AbstractHorseRenderStateMixin");
 			mixins.add("minecart.MinecartRenderStateMixin");
 			mixins.add("player.PlayerRenderStateMixin");
 			mixins.add("strider.StriderRenderStateMixin");
-			//?}
+			//?} else {
+			/*mixins.add("map.MapInstanceMixin");
+			*///?}
 			//? if >=1.21.4 {
 			mixins.add("common.ItemModelResolverMixin");
 			mixins.add("common.LivingEntityRendererMixin");
