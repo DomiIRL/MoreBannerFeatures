@@ -6,7 +6,6 @@ import dev.svrt.domiirl.mbf.Poses;
 import dev.svrt.domiirl.mbf.RendererUtils;
 import dev.svrt.domiirl.mbf.accessor.Bannerable;
 import dev.svrt.domiirl.mbf.api.BannerCapeApi;
-import dev.svrt.domiirl.mbf.config.MBFOptions;
 import dev.svrt.domiirl.mbf.errors.ErrorSystemManager;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.player.PlayerModel;
@@ -124,7 +123,7 @@ public class BannerCapeFeatureRenderer extends RenderLayer<AvatarRenderState, Pl
 	*///?}
 		try {
 			if (!invisible && state instanceof Bannerable bannerable && bannerable.mbf$isEnabled() && RendererUtils.isLegitPlayerBannerEquipment(bannerable.mbf$getBannerItem())) {
-				if (!MBFOptions.ELYTRA_CAPES.getBooleanValue() && wings) {
+				if (wings) {
 					return;
 				}
 

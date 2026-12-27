@@ -13,7 +13,6 @@
   "mbf.options.villager_banners": "Banner Aldeano",
   "mbf.options.elytra_banners": "Patrones de estandartes en élitros",
   "mbf.options.map_banners": "Patrones de estandartes en mapas",
-  "mbf.options.elytra_capes": "Capas reemplazan Elytra",
   "mbf.options.errors": "Errores",
 
   "mbf.tooltip.bar": "Muestra barras de madera entre animales y sus banderas laterales",
@@ -29,7 +28,6 @@
   "mbf.tooltip.villager_banners": "Permite poner banderas en la cabeza de los aldeanos",
   "mbf.tooltip.elytra_banners": "Tus élitros muestran el diseño del estandarte que llevas como capa",
   "mbf.tooltip.map_banners": "Muestra el diseño completo de los estandartes marcados en los mapas",
-  "mbf.tooltip.elytra_capes": "Si llevas una capa y una elytra, la elytra será reemplazada por la capa. ¡Parecerás Superman :)!",
   "mbf.tooltip.errors": "Muestra notificaciones en el chat cuando ocurren errores de renderizado",
 
   "mbf.message.error": "§c§lMás Funciones de Banderas: §cError de renderizado detectado. Haz clic para reportar con tu registro del juego (puede desactivarse en ajustes)",
