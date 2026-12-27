@@ -68,12 +68,12 @@ public abstract class ItemStackMixin {
   @Unique
   private void mbf$addTooltipLines(Consumer<Component> consumer) {
     ItemStack self = (ItemStack) (Object) this;
-    if (BannerItems.hasMaxLayers(self) || getItem() instanceof BannerItem) {
+    DyeColor baseColor = BannerItems.decorationColor(self);
+    if (getItem() instanceof BannerItem || BannerItems.hasMaxLayers(self) && baseColor == null) {
       int maxLayers = BannerItems.maxLayers(self, BannerItems.VANILLA_MAX_LAYERS);
       consumer.accept(Component.translatable("tooltip.mbf.max_banner_layers", maxLayers).withStyle(ChatFormatting.GRAY));
     }
 
-    DyeColor baseColor = BannerItems.decorationColor(self);
     if (baseColor != null) {
       consumer.accept(Component.translatable("tooltip.mbf.banner_base_color", Component.translatable(String.format("color.minecraft.%s", baseColor.getName()))).withStyle(ChatFormatting.GRAY));
     }

@@ -1,12 +1,12 @@
 package dev.svrt.domiirl.mbf.recipe;
 
 import dev.svrt.domiirl.mbf.utils.BannerItems;
-import dev.svrt.domiirl.mbf.config.MBFOptions;
 import dev.svrt.domiirl.mbf.registry.ModRecipeSerializers;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BannerItem;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -21,7 +21,6 @@ import net.minecraft.world.item.equipment.Equippable;
 /*import net.minecraft.world.item.ArmorItem;
 *///?}
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.jetbrains.annotations.NotNull;
 
 //? if >=26.1 {
@@ -99,27 +98,26 @@ public class ArmorDecorationRecipe extends CustomRecipe {
     }
     *///?}
 
+    // Armor and a banner decorate it, decorated armor and shears take the banner off again
     @Override
     public boolean matches(CraftingInput craftingInput, Level level) {
-        ItemStack chestplate = ItemStack.EMPTY;
-        ItemStack banner = ItemStack.EMPTY;
-        int itemCount = 0;
+        int armor = -1;
+        int other = -1;
 
         for (int i = 0; i < craftingInput.size(); i++) {
             ItemStack stack = craftingInput.getItem(i);
-            if (!stack.isEmpty()) {
-                itemCount++;
-                if (isValidArmor(stack)) {
-                    if (!chestplate.isEmpty()) return false; // Multiple chestplates
-                    chestplate = stack;
-                } else if (stack.getItem() instanceof BannerItem) {
-                    if (!banner.isEmpty()) return false; // Multiple banners
-                    banner = stack;
-                }
+            if (stack.isEmpty()) continue;
+            if (armor == -1 && isValidArmor(stack)) {
+                armor = i;
+            } else if (other == -1 && (stack.getItem() instanceof BannerItem || stack.getItem() instanceof ShearsItem)) {
+                other = i;
+            } else {
+                return false;
             }
         }
 
-        return itemCount == 2 && !chestplate.isEmpty() && !banner.isEmpty();
+        return armor != -1 && other != -1
+            && (craftingInput.getItem(other).getItem() instanceof BannerItem || BannerItems.isDecorated(craftingInput.getItem(armor)));
     }
 
     @Override
@@ -132,32 +130,67 @@ public class ArmorDecorationRecipe extends CustomRecipe {
     *///?} else {
     /*public ItemStack assemble(CraftingInput craftingInput) {
     *///?}
-        ItemStack chestplate = ItemStack.EMPTY;
+        ItemStack armor = ItemStack.EMPTY;
         ItemStack banner = ItemStack.EMPTY;
 
         for (int i = 0; i < craftingInput.size(); i++) {
             ItemStack stack = craftingInput.getItem(i);
-            if (!stack.isEmpty()) {
-                if (isValidArmor(stack)) {
-                    chestplate = stack;
-                } else if (stack.getItem() instanceof BannerItem) {
-                    banner = stack;
-                }
+            if (isValidArmor(stack)) {
+                armor = stack;
+            } else if (stack.getItem() instanceof BannerItem) {
+                banner = stack;
             }
         }
 
-        if (chestplate.isEmpty() || banner.isEmpty()) {
+        if (armor.isEmpty()) {
             return ItemStack.EMPTY;
         }
 
-        ItemStack result = chestplate.copy();
+        // Pumpkins and heads stack, and one craft uses up one of them
+        ItemStack result = armor.copy();
+        result.setCount(1);
 
-        DyeColor baseColor = ((BannerItem) banner.getItem()).getColor();
-        BannerPatternLayers patterns = BannerItems.patterns(banner);
-
-        BannerItems.decorate(result, baseColor, patterns);
+        if (banner.isEmpty()) {
+            BannerItems.undecorate(result);
+        } else {
+            BannerItems.decorate(result, banner);
+        }
 
         return result;
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput craftingInput) {
+        NonNullList<ItemStack> remaining = NonNullList.withSize(craftingInput.size(), ItemStack.EMPTY);
+        int armor = -1;
+        int shears = -1;
+
+        for (int i = 0; i < craftingInput.size(); i++) {
+            ItemStack stack = craftingInput.getItem(i);
+            if (stack.getItem() instanceof ShearsItem) {
+                shears = i;
+            } else if (isValidArmor(stack)) {
+                armor = i;
+            }
+        }
+
+        if (armor != -1 && shears != -1) {
+            remaining.set(armor, BannerItems.asBanner(craftingInput.getItem(armor)));
+            remaining.set(shears, worn(craftingInput.getItem(shears)));
+        }
+
+        return remaining;
+    }
+
+    private static ItemStack worn(ItemStack shears) {
+        ItemStack worn = shears.copy();
+        if (worn.isDamageableItem()) {
+            worn.setDamageValue(worn.getDamageValue() + 1);
+            if (worn.getDamageValue() >= worn.getMaxDamage()) {
+                return ItemStack.EMPTY;
+            }
+        }
+        return worn;
     }
 
     public boolean isValidArmor(ItemStack itemStack) {

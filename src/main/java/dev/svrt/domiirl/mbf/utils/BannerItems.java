@@ -2,11 +2,14 @@ package dev.svrt.domiirl.mbf.utils;
 
 import net.minecraft.world.item.BannerItem;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BannerPatternLayers;
 import org.jetbrains.annotations.Nullable;
 
-//? if <1.21.4 {
+//? if >=1.21.4 {
+import net.minecraft.core.registries.BuiltInRegistries;
+//?} else {
 /*import net.minecraft.world.level.block.BannerBlock;
 *///?}
 //? if >=1.20.5 {
@@ -75,31 +78,65 @@ public final class BannerItems {
 		return decorationColor(itemStack) != null && hasPatterns(itemStack);
 	}
 
-	public static void decorate(ItemStack itemStack, DyeColor baseColor, BannerPatternLayers patterns) {
+	public static void decorate(ItemStack itemStack, ItemStack banner) {
+		undecorate(itemStack);
 		//? if >=1.20.5 {
-		itemStack.set(ModDataComponents.BANNER_BASE_COLOR, baseColor);
-		itemStack.set(DataComponents.BANNER_PATTERNS, patterns);
+		itemStack.set(ModDataComponents.BANNER_BASE_COLOR, baseColor(banner));
+		itemStack.set(DataComponents.BANNER_PATTERNS, patterns(banner));
 		//?} else {
-		/*itemStack.getOrCreateTag().putInt(BASE_COLOR, baseColor.getId());
-		itemStack.getOrCreateTagElement(BLOCK_ENTITY_TAG).put(BannerBlockEntity.TAG_PATTERNS, patterns.toTag());
+		/*itemStack.getOrCreateTag().putInt(BASE_COLOR, baseColor(banner).getId());
+		itemStack.getOrCreateTagElement(BLOCK_ENTITY_TAG).put(BannerBlockEntity.TAG_PATTERNS, patterns(banner).toTag());
+		*///?}
+		if (hasMaxLayers(banner)) {
+			setMaxLayers(itemStack, maxLayers(banner, VANILLA_MAX_LAYERS));
+		}
+	}
+
+	public static void undecorate(ItemStack itemStack) {
+		//? if >=1.20.5 {
+		itemStack.remove(ModDataComponents.BANNER_BASE_COLOR);
+		itemStack.remove(DataComponents.BANNER_PATTERNS);
+		itemStack.remove(ModDataComponents.MAX_BANNER_LAYERS);
+		//?} else {
+		/*itemStack.removeTagKey(BASE_COLOR);
+		itemStack.removeTagKey(BLOCK_ENTITY_TAG);
+		itemStack.removeTagKey(MAX_LAYERS);
 		*///?}
 	}
 
-	//? if <1.21.4 {
-	/*// A banner item that looks like the given banner or decorated item
+	// The banner itself, or the one an item was decorated with
 	public static ItemStack asBanner(ItemStack itemStack) {
 		if (itemStack.getItem() instanceof BannerItem) {
 			return itemStack;
 		}
-		ItemStack banner = new ItemStack(BannerBlock.byColor(baseColor(itemStack)));
+		ItemStack banner = new ItemStack(bannerOf(baseColor(itemStack)));
+		BannerPatternLayers patterns = patterns(itemStack);
 		//? if >=1.20.5 {
-		banner.set(DataComponents.BANNER_PATTERNS, patterns(itemStack));
+		banner.set(DataComponents.BANNER_PATTERNS, patterns);
 		//?} else {
-		/^banner.getOrCreateTagElement(BLOCK_ENTITY_TAG).put(BannerBlockEntity.TAG_PATTERNS, patterns(itemStack).toTag());
-		^///?}
+		/*// An empty list would keep the banner from stacking with a plain one
+		if (!patterns.layers().isEmpty()) {
+			banner.getOrCreateTagElement(BLOCK_ENTITY_TAG).put(BannerBlockEntity.TAG_PATTERNS, patterns.toTag());
+		}
+		*///?}
+		if (hasMaxLayers(itemStack)) {
+			setMaxLayers(banner, maxLayers(itemStack, VANILLA_MAX_LAYERS));
+		}
 		return banner;
 	}
-	*///?}
+
+	private static Item bannerOf(DyeColor color) {
+		//? if >=1.21.4 {
+		for (Item item : BuiltInRegistries.ITEM) {
+			if (item instanceof BannerItem bannerItem && bannerItem.getColor() == color) {
+				return item;
+			}
+		}
+		throw new IllegalArgumentException("No banner in " + color);
+		//?} else {
+		/*return BannerBlock.byColor(color).asItem();
+		*///?}
+	}
 
 	public static boolean hasMaxLayers(ItemStack itemStack) {
 		//? if >=1.20.5 {
