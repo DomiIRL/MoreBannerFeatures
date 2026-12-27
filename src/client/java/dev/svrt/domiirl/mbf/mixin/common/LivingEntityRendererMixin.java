@@ -42,10 +42,16 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
 
     ItemStack itemStack = MBFUtils.getHeadItem(livingEntity);
     if (itemStack.getItem() instanceof BannerItem || BannerItems.isDecorated(itemStack)) {
+      ItemStack banner = BannerItems.asBanner(itemStack);
+      if (!state.headItem.isEmpty()) {
+        // Vanilla already put a pumpkin or another worn item in there
+        this.itemModelResolver.appendItemLayers(state.headItem, banner, ItemDisplayContext.HEAD, livingEntity.level(), livingEntity, livingEntity.getId() + ItemDisplayContext.HEAD.ordinal());
+        return;
+      }
       //? if >=1.21.5 {
-      this.itemModelResolver.updateForLiving(state.headItem, itemStack, ItemDisplayContext.HEAD, livingEntity);
+      this.itemModelResolver.updateForLiving(state.headItem, banner, ItemDisplayContext.HEAD, livingEntity);
       //?} else {
-      /*this.itemModelResolver.updateForLiving(state.headItem, itemStack, ItemDisplayContext.HEAD, false, livingEntity);
+      /*this.itemModelResolver.updateForLiving(state.headItem, banner, ItemDisplayContext.HEAD, false, livingEntity);
       *///?}
     }
   }

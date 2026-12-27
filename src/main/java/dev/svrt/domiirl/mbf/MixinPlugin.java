@@ -59,9 +59,7 @@ public abstract class MixinPlugin implements IMixinConfigPlugin {
 			//? if >=1.21.4 {
 			mixins.add("common.ItemModelResolverMixin");
 			mixins.add("common.LivingEntityRendererMixin");
-			//?} else {
-			/*mixins.add("common.CustomHeadLayerMixin");
-			*///?}
+			//?}
 			//? if >=1.21.6 {
 			mixins.add("ghast.HappyGhastRendererMixin");
 			mixins.add("ghast.HappyGhastRenderStateMixin");

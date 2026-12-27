@@ -87,10 +87,8 @@ public abstract class ItemModelResolverMixin {
   //?} else {
   /*private void appendItemLayers(ItemStackRenderState itemStackRenderState, ItemStack itemStack, ItemDisplayContext itemDisplayContext, Level level, LivingEntity itemOwner, int i, CallbackInfo ci) {
   *///?}
-    if (itemDisplayContext == ItemDisplayContext.HEAD
-      && (itemStack.getItem() instanceof BannerItem || BannerItems.isDecorated(itemStack))) {
-      DyeColor dyeColor = BannerItems.baseColor(itemStack);
-      Identifier resourceLocation = mbf$bannerModel(dyeColor);
+    if (itemDisplayContext == ItemDisplayContext.HEAD && itemStack.getItem() instanceof BannerItem) {
+      Identifier resourceLocation = mbf$bannerModel(BannerItems.baseColor(itemStack));
 
       if (resourceLocation != null) {
         //? if >=1.21.6 {

@@ -7,6 +7,7 @@
   "client": [
     "banner.BannerRendererMixin",
     "boat.AbstractBoatRendererMixin",
+    "common.CustomHeadLayerMixin",
     "common.WingsLayerMixin",
     "fox.FoxHeldItemLayerMixin",
     "horse.AbstractHorseRendererMixin",
