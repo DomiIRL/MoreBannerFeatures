@@ -21,8 +21,8 @@ public class MoreBannerFeatures {
 
 	public static boolean isTrinketsInstalled() {
 		if (trinketsInstalled == null) {
-			// isModLoaded honours provides aliases, the Trinkets fork only provides trinkets
-			trinketsInstalled = Platform.isModLoaded("trinkets");
+			// Trinkets Updated provides the id trinkets on Fabric; NeoForge has no such aliases
+			trinketsInstalled = Platform.isModLoaded("trinkets") || Platform.isModLoaded("trinkets_updated");
 		}
 		return trinketsInstalled;
 	}
