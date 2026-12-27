@@ -21,6 +21,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 /*import dev.svrt.domiirl.mbf.utils.BannerSaveData;
 import net.minecraft.nbt.CompoundTag;
 *///?}
+//? if neoforge && >=1.21.8 {
+/*import dev.svrt.domiirl.mbf.neoforge.BannerAttachment;
+*///?}
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -34,7 +37,9 @@ public abstract class AbstractMinecartMixin extends VehicleEntity implements Min
 /*public abstract class AbstractMinecartMixin extends Entity implements MinecartBannerable {
 *///?}
 
+	//? if !neoforge || <1.21.8 {
 	private static final EntityDataAccessor<ItemStack> BANNER = SynchedEntityData.defineId(AbstractMinecart.class, EntityDataSerializers.ITEM_STACK);
+	//?}
 
 	public AbstractMinecartMixin(EntityType<?> type, Level world) {
 		super(type, world);
@@ -45,14 +50,23 @@ public abstract class AbstractMinecartMixin extends VehicleEntity implements Min
 		if (!mbf$isEnabled()) {
 			return ItemStack.EMPTY;
 		}
+		//? if neoforge && >=1.21.8 {
+		/*return this.getData(BannerAttachment.BANNER);
+		*///?} else {
 		return this.entityData.get(BANNER);
+		//?}
 	}
 
 	@Override
 	public void mbf$setBannerItem(@NotNull ItemStack itemStack) {
+		//? if neoforge && >=1.21.8 {
+		/*this.setData(BannerAttachment.BANNER, itemStack);
+		*///?} else {
 		this.entityData.set(BANNER, itemStack);
+		//?}
 	}
 
+	//? if !neoforge || <1.21.8 {
 	@Inject(method = "defineSynchedData", at = @At(value = "TAIL"))
 	//? if >=1.20.5 {
 	private void defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
@@ -63,6 +77,7 @@ public abstract class AbstractMinecartMixin extends VehicleEntity implements Min
 		this.entityData.define(BANNER, ItemStack.EMPTY);
 	}
 	*///?}
+	//?}
 
 	//? if >=1.21.6 {
 	@Inject(method = "readAdditionalSaveData", at = @At(value = "TAIL"))

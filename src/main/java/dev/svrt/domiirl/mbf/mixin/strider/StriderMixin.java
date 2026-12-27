@@ -18,6 +18,9 @@ import net.minecraft.world.level.storage.ValueOutput;
 /*import dev.svrt.domiirl.mbf.utils.BannerSaveData;
 import net.minecraft.nbt.CompoundTag;
 *///?}
+//? if neoforge && >=1.21.8 {
+/*import dev.svrt.domiirl.mbf.neoforge.BannerAttachment;
+*///?}
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -28,8 +31,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Strider.class)
 public abstract class StriderMixin extends Animal implements StriderBannerable {
 
+	//? if !neoforge || <1.21.8 {
 	@Unique
 	private static final EntityDataAccessor<ItemStack> BANNER = SynchedEntityData.defineId(Strider.class, EntityDataSerializers.ITEM_STACK);
+	//?}
 
 	protected StriderMixin(EntityType<? extends Animal> entityType, Level world) {
 		super(entityType, world);
@@ -40,14 +45,23 @@ public abstract class StriderMixin extends Animal implements StriderBannerable {
 		if (!MBFOptions.STRIDER_BANNERS.getBooleanValue()) {
 			return ItemStack.EMPTY;
 		}
+		//? if neoforge && >=1.21.8 {
+		/*return this.getData(BannerAttachment.BANNER);
+		*///?} else {
 		return this.entityData.get(BANNER);
+		//?}
 	}
 
 	@Override
 	public void mbf$setBannerItem(@NotNull ItemStack itemStack) {
+		//? if neoforge && >=1.21.8 {
+		/*this.setData(BannerAttachment.BANNER, itemStack);
+		*///?} else {
 		this.entityData.set(BANNER, itemStack);
+		//?}
 	}
 
+	//? if !neoforge || <1.21.8 {
 	@Inject(method = "defineSynchedData", at = @At(value = "TAIL"))
 	//? if >=1.20.5 {
 	private void defineSynchedData(SynchedEntityData.Builder builder, CallbackInfo ci) {
@@ -58,6 +72,7 @@ public abstract class StriderMixin extends Animal implements StriderBannerable {
 		this.entityData.define(BANNER, ItemStack.EMPTY);
 	}
 	*///?}
+	//?}
 
 	//? if >=1.21.6 {
 	@Override
