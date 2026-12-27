@@ -39,7 +39,7 @@ Yes. Install it on the server and on every client.
 Use the banner on it. Horses, donkeys and mules have to be tamed first, and baby animals don't take one. Shears take the banner off again.
 
 **How do I get my banner on my elytra?**<br>
-Put the banner in the cape slot of Trinkets, Accessories or Curios and wear the elytra as usual. If you only see the cape, turn off "Capes Replace Elytra" in the settings.
+Put the banner in the cape slot of Trinkets, Accessories or Curios and wear the elytra as usual. If the cape shows through, turn off "Capes Replace Elytra" in the settings.
 
 **Where are the settings?**<br>
 On Fabric through Mod Menu, on Forge and NeoForge through the Config button in the mods list.
