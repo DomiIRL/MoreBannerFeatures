@@ -41,5 +41,8 @@ Use the banner on it. Horses, donkeys and mules have to be tamed first, and baby
 **How do I get my banner on my elytra?**<br>
 Put the banner in the cape slot of Trinkets, Accessories or Curios and wear the elytra as usual.
 
+**Can I take a banner off my armor again?**<br>
+Yes. Craft the armor together with shears. You get both the armor and the banner back.
+
 **Where are the settings?**<br>
 On Fabric through Mod Menu, on Forge and NeoForge through the Config button in the mods list.
