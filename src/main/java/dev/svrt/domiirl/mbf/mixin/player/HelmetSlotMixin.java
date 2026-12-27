@@ -1,4 +1,4 @@
-//? if <1.21.5 {
+//? if <1.21.5 || forge {
 /*package dev.svrt.domiirl.mbf.mixin.player;
 
 import net.minecraft.world.Container;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.Shadow;
 ^///?}
 
 // Until 1.21.5 the player's armor slots ask which one slot an item belongs in, and for a banner that is the
-// chest. This lets the helmet slot take a banner as well.
+// chest; Forge keeps asking its own ItemStack.canEquip after that. This lets the helmet slot take a banner as well.
 //? if >=1.21 {
 // ArmorSlot is package-private
 @Mixin(targets = "net.minecraft.world.inventory.ArmorSlot")
@@ -33,7 +33,11 @@ public abstract class HelmetSlotMixin extends Slot {
 	//?}
 
 	protected HelmetSlotMixin(Container container, int index, int x, int y) {
+		//? if >=26.4 {
+		/^super(container, index, x, y, null);
+		^///?} else {
 		super(container, index, x, y);
+		//?}
 	}
 
 	@Inject(method = "mayPlace", at = @At("HEAD"), cancellable = true)
