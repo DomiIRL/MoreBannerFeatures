@@ -42,6 +42,10 @@ public class MoreBannerFeaturesNeoForge {
 			}
 		});
 
+		//? if >=1.21.8 {
+		modBus.addListener(RegisterEvent.class, BannerAttachment::register);
+		//?}
+
 		modBus.addListener(BuildCreativeModeTabContentsEvent.class, event -> {
 			if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) {
 				event.accept(new ItemStack(ModItems.BANNER_THREAD), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

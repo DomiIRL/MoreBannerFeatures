@@ -24,8 +24,9 @@ public abstract class MixinPlugin implements IMixinConfigPlugin {
 			//? if >=1.20 {
 			mixins.add("minecart.MinecartChestMixin");
 			//?}
-			// From 1.21.5 the armor slots ask LivingEntityMixin.isEquippableInSlot, which lets the helmet slot take a banner
-			//? if <1.21.5 {
+			// From 1.21.5 the armor slots ask LivingEntityMixin.isEquippableInSlot, which lets the helmet slot take a banner,
+			// except on Forge, which patches them to ask ItemStack.canEquip
+			//? if <1.21.5 || forge {
 			/*mixins.add("player.HelmetSlotMixin");
 			*///?}
 			return mixins;
